@@ -325,9 +325,11 @@ def draw():
     c.circle(cx + 132, cy - 24, 8, (255, 246, 226), 0.9)
     c.circle(cx + 104, cy + 34, 6, (255, 246, 226), 0.8)
 
-    # steam curl
+    # steam curls: one strong, one softer companion
     c.bezier((cx + 116, cy - 60), (cx + 70, cy - 118), (cx + 158, cy - 142),
              (cx + 118, cy - 204), 11, WHITE, 0.7)
+    c.bezier((cx - 138, cy - 44), (cx - 176, cy - 92), (cx - 104, cy - 116),
+             (cx - 140, cy - 166), 8, WHITE, 0.45)
 
     for bx, by, br in [(470, 946, 0.5), (512, 968, -0.4), (452, 982, 1.1)]:
         c.ellipse(bx, by, 17, 12, COFFEE_D, 1.0, br)
@@ -349,9 +351,14 @@ def draw():
     for dy in (-18, 2, 22):
         c.line([(522, 606 + dy), (548, 606 + dy)], 6, (196, 160, 128))
 
-    # the pour: a thin, steady stream into the bone
-    c.bezier((694, 640), (700, 676), (706, 700), (710, 730), 9, (255, 246, 226))
-    c.circle(710, 734, 10, (255, 246, 226))
+    # the pour: a steady stream into the bone, with splash ripples
+    c.outline_ellipse(710, 736, 34, 12, 5, (255, 246, 226), 0, 2 * math.pi)
+    c.outline_ellipse(710, 736, 20, 7, 5, (255, 246, 226), 0, 2 * math.pi)
+    c.bezier((694, 640), (700, 676), (706, 700), (710, 732), 15, (246, 228, 196))
+    c.bezier((694, 640), (700, 676), (706, 700), (710, 732), 8, (255, 252, 242))
+    c.circle(710, 734, 12, (255, 246, 226))
+    c.circle(688, 724, 5, (255, 246, 226), 0.9)
+    c.circle(732, 722, 4, (255, 246, 226), 0.9)
 
     return c
 
